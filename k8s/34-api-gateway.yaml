@@ -20,17 +20,9 @@ spec:
           ports:
             - name: http
               containerPort: 8080
-          env:
-            - name: SPRING_PROFILES_ACTIVE
-              value: docker
-            - name: AUTH_SERVICE_URL
-              value: http://auth-service:8082
-            - name: USER_SERVICE_URL
-              value: http://user-service:8081
-            - name: ORDER_SERVICE_URL
-              value: http://order-service:8083
-            - name: PAYMENT_SERVICE_URL
-              value: http://payment-service:8084
+          envFrom:
+            - configMapRef:
+                name: app-config
           startupProbe:
             httpGet: { path: /actuator/health/liveness, port: http }
             failureThreshold: 90

@@ -20,21 +20,19 @@ spec:
           ports:
             - name: http
               containerPort: 8081
+          envFrom:
+            - configMapRef:
+                name: app-config
           env:
-            - name: SPRING_PROFILES_ACTIVE
-              value: docker
             - name: DB_URL
-              value: jdbc:postgresql://postgres-user:5432/userdb
+              valueFrom:
+                configMapKeyRef: { name: app-config, key: USER_DB_URL }
             - name: DB_USERNAME
               valueFrom:
                 secretKeyRef: { name: db-credentials, key: DB_USERNAME }
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef: { name: db-credentials, key: DB_PASSWORD }
-            - name: SPRING_DATA_REDIS_HOST
-              value: redis
-            - name: SPRING_DATA_REDIS_PORT
-              value: "6379"
           startupProbe:
             httpGet: { path: /actuator/health/liveness, port: http }
             failureThreshold: 90

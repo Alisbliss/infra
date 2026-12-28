@@ -20,17 +20,9 @@ spec:
           ports:
             - name: http
               containerPort: 8084
-          env:
-            - name: SPRING_PROFILES_ACTIVE
-              value: docker
-            - name: MONGODB_URI
-              value: mongodb://mongodb:27017/paymentdb
-            - name: KAFKA_BOOTSTRAP_SERVERS
-              value: kafka:9092
-            - name: ORDER_SERVICE_URL
-              value: http://order-service:8083
-            - name: RANDOM_API_URL
-              value: https://www.randomnumberapi.com/api/v1.0
+          envFrom:
+            - configMapRef:
+                name: app-config
           startupProbe:
             httpGet: { path: /actuator/health/liveness, port: http }
             failureThreshold: 90

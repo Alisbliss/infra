@@ -33,7 +33,7 @@ spec:
               value: https://www.randomnumberapi.com/api/v1.0
           startupProbe:
             httpGet: { path: /actuator/health/liveness, port: http }
-            failureThreshold: 30
+            failureThreshold: 90
             periodSeconds: 10
           readinessProbe:
             httpGet: { path: /actuator/health/readiness, port: http }

@@ -43,7 +43,7 @@ spec:
               value: "6379"
           startupProbe:
             httpGet: { path: /actuator/health/liveness, port: http }
-            failureThreshold: 30
+            failureThreshold: 90
             periodSeconds: 10
           readinessProbe:
             httpGet: { path: /actuator/health/readiness, port: http }

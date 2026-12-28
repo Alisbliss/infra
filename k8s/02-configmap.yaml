@@ -1,0 +1,20 @@
+#hosts and urls the services share, deployments read this with envFrom (3*-*.yaml)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: microservices
+data:
+  SPRING_PROFILES_ACTIVE: docker
+  AUTH_DB_URL: jdbc:postgresql://postgres-auth:5432/authdb
+  USER_DB_URL: jdbc:postgresql://postgres-user:5432/userdb
+  ORDER_DB_URL: jdbc:postgresql://postgres-order:5432/orderdb
+  SPRING_DATA_REDIS_HOST: redis
+  SPRING_DATA_REDIS_PORT: "6379"
+  KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+  MONGODB_URI: mongodb://mongodb:27017/paymentdb
+  AUTH_SERVICE_URL: http://auth-service:8082
+  USER_SERVICE_URL: http://user-service:8081
+  ORDER_SERVICE_URL: http://order-service:8083
+  PAYMENT_SERVICE_URL: http://payment-service:8084
+  RANDOM_API_URL: https://www.randomnumberapi.com/api/v1.0
